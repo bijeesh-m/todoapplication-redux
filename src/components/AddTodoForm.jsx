@@ -7,9 +7,12 @@ const AddTodoForm = () => {
     const [todoText, setTodoText] = useState("")
     const dispatch = useDispatch()
 
-    const handleAddTodo = (e)=>{
+    const handleAddTodo = (e) => {
         e.preventDefault();
-        dispatch(addTodo(todoText))
+        if (todoText.trim()) {
+            dispatch(addTodo(todoText))
+        }
+        setTodoText("")
     }
 
     return (
